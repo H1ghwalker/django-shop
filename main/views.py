@@ -5,13 +5,19 @@ from django.http import HttpResponse, HttpRequest
 
 def index(request: HttpRequest ) -> HttpResponse:
     
-    context: dict = {
-        'title': 'HorecaSHOP',
-        'heading': 'about us',
-        'post': ['first post', 'second post']
+    context: dict[str, object] = {
+        'title': 'HorecaSHOP - main page',
+        'content': 'Магазин HorecaSHOP',
     }
 
     return render(request, 'main/index.html', context)
 
 def about(request: HttpRequest) -> HttpResponse:
-    return HttpResponse('About page')
+        
+    context: dict[str, object] = {
+        'title': 'HorecaSHOP - about page',
+        'content': 'About US',
+        'text_on_page': 'Some text for ABOUT US PAGE'
+    }
+
+    return render(request, 'main/about.html', context)
