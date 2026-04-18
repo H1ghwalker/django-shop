@@ -19,5 +19,6 @@ from django.urls import URLResolver, include, path
 
 urlpatterns: list[URLResolver] = [
     path('admin/', admin.site.urls),
-    path('', include('main.urls', namespace='main'))
+    path('', include('main.urls', namespace='main')),
+    path('catalog/', include('products.urls', namespace='catalog'))
 ]

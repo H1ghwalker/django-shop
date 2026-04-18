@@ -1,0 +1,9 @@
+from django.urls import URLPattern, path
+from products import views
+
+app_name = 'products'
+
+urlpatterns: list[URLPattern] = [
+    path('', views.catalog, name='index'),
+    path('product/', views.product, name='product'),
+]

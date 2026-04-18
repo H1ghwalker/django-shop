@@ -1,0 +1,42 @@
+[
+    {
+        "model": "products.category",
+        "pk": 4,
+        "fields": {
+            "name": "All products",
+            "slug": "all-products"
+        }
+    },
+    {
+        "model": "products.category",
+        "pk": 5,
+        "fields": {
+            "name": "Kitchen",
+            "slug": "kitchen"
+        }
+    },
+    {
+        "model": "products.category",
+        "pk": 8,
+        "fields": {
+            "name": "Office",
+            "slug": "office"
+        }
+    },
+    {
+        "model": "products.category",
+        "pk": 9,
+        "fields": {
+            "name": "Bedroom",
+            "slug": "bedroom"
+        }
+    },
+    {
+        "model": "products.category",
+        "pk": 10,
+        "fields": {
+            "name": "Furniture",
+            "slug": "furniture"
+        }
+    }
+]
