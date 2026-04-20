@@ -8,12 +8,10 @@ from products.models import Category
 
 def index(request: HttpRequest) -> HttpResponse:
 
-    categories = Category.objects.all()
-
     context: dict[str, object] = {
         "title": "HorecaSHOP - main page",
         "content": "Магазин HorecaSHOP",
-        'categories': categories
+
     }
 
     return render(request, "main/index.html", context)
