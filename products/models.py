@@ -34,6 +34,7 @@ class Product(models.Model):
 
     class Meta:
         db_table = "products"
+        ordering = ("id",)
 
     def __str__(self):
         return self.name
