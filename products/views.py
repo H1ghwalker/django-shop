@@ -7,7 +7,9 @@ from products.models import Product
 # Create your views here.
 
 
-def catalog(request: HttpRequest, category_slug, page=1) -> HttpResponse:
+def catalog(request: HttpRequest, category_slug) -> HttpResponse:
+
+    page = request.GET.get('page', 1)
 
     if category_slug == "all-products":
         products = Product.objects.all()
