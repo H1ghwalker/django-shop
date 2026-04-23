@@ -91,6 +91,14 @@
     </form>
   </div>
 
+  {% if request.GET.q %}
+    <h3 class="mt-4"> Результат пошуку по запиту: "{{ request.GET.q }}"</h3>
+    {% if not products %}
+      <link rel="stylesheet" href="{% static "vendor/css/my_footer_css.css" %}">
+      <h2 class="mt-4">По запиту нічого не знайдено:с</h2>
+    {% endif %}
+  {% endif %}
+
   {% for product in products %}
   <!-- Карта товара -->
   <div class="col-lg-4 col-md-6 p-4">
@@ -102,10 +110,24 @@
       {% endif %}
       <div class="card-body">
         <a href="{% url "catalog:product" product.slug %}">
-          <p class="card-title">{{ product.name }}</p>
+          <p class="card-title">
+            {% autoescape off %}
+              {% if product.headline %}
+                {{ product.headline }}
+              {% else %}
+                {{ product.name }}
+              {% endif %}
+            {% endautoescape %}
+          </p>
         </a>
         <p class="card-text">
-          {{ product.description|truncatechars:35 }}
+            {% autoescape off %}
+              {% if product.bodyline %}
+                {{ product.bodyline|truncatechars:100 }}
+              {% else %}
+                {{ product.description|truncatechars:35 }}
+              {% endif %}
+            {% endautoescape %}
         </p>
         <p class="product_id">id: {{ product.display_id }}</p>
         <div class="d-flex justify-content-between">
@@ -132,10 +154,11 @@
     </div>
   </div>
   {% endfor %}
-  
 </div>
+
 <!-- Пагинация-->
-<nav aria-label="Page navigation example">
+{% if products %}
+  <nav aria-label="Page navigation example">
   <ul class="pagination justify-content-center my-4">
     <div class="custom-shadow d-flex">
       <li class="page-item {% if not products.has_previous %} disabled {% endif %}">
@@ -161,7 +184,9 @@
       </li>
     </div>
   </ul>
-</nav>
+  </nav>
+{% endif %}
+
 
 {% endblock content %} 
 
