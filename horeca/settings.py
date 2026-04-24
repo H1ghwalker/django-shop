@@ -146,3 +146,6 @@ INTERNAL_IPS = [
 ]
 
 AUTH_USER_MODEL = 'users.User'
+
+#для декоратора login required
+LOGIN_URL= '/user/login/'
