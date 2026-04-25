@@ -1,4 +1,5 @@
 from django.contrib import admin
+from orders.admin import OrderTabularAdmin
 from users.models import User
 
 from carts.admin import CartTabAdmin
@@ -24,4 +25,5 @@ class UserAdmin(admin.ModelAdmin):
 
     inlines = [
         CartTabAdmin,
+        OrderTabularAdmin,
     ]
