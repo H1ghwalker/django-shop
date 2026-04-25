@@ -11,13 +11,25 @@
                     <div class="col p-0">
                         <div class="input-group">
                             <span class="input-group-btn">
-                                <button type="button" class="btn btn-dark btn-sm decrement"data-cart-id="" data-cart-change-url="">
+                                <button 
+                                type="button" 
+                                class="btn btn-dark btn-sm decrement"
+                                data-cart-id="{{ cart.id }}" 
+                                data-cart-change-url="{% url "cart:cart_change" %}"
+                                >
+                                {% csrf_token %}
                                     -
                                 </button>
                             </span>
                             <input type="text" class="form-control number" value="{{ cart.quantity }}"readonly>
                             <span class="input-group-btn">
-                                <button type="button" class="btn btn-dark btn-sm increment"data-cart-id="" data-cart-change-url="">
+                                <button 
+                                type="button" 
+                                class="btn btn-dark btn-sm increment"
+                                data-cart-id="{{ cart.id }}" 
+                                data-cart-change-url="{% url "cart:cart_change" %}"
+                                >
+                                {% csrf_token %}
                                     +
                                 </button>
                             </span>
@@ -30,7 +42,8 @@
                         <strong>{{ cart.product_price }} UAH</strong>
                     </div>
                         <div class="col p-0">
-                            <a href="{% url "cart:cart_remove" %}" class="remove-from-cart" data-cart-id="">
+                            <a href="{% url "cart:cart_remove" %}" class="remove-from-cart" data-cart-id="{{ cart.id }}">
+                                {% csrf_token %}
                                 <img class="mx-1" src="{% static "vendor/icons/trash3-fill.svg" %}"alt="Catalog Icon" width="16" height="16">
                             </a>
                         </div>
@@ -40,14 +53,14 @@
         </ul>
     {% endfor %}
 </div>
-
 <div class="card mb-3 shadow-lg">
     <div class="card-footer">
         <p class="float-left">
             Усього <strong>{{ carts.total_quantity }}</strong> товар(у) на суму
         </p>
-            <h4 class="float-left">
-                <strong> {{ carts.total_price }} UAH</strong>
-            </h4>
+        <h4 class="float-left">
+          <strong> {{ carts.total_price }} UAH</strong>
+        </h4>
     </div>
 </div>
+
