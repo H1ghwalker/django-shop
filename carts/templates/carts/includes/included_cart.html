@@ -63,4 +63,9 @@
         </h4>
     </div>
 </div>
+{% if carts and not order %}
+    <a class="btn btn-dark" href="{% url "orders:create-order" %}">
+        Оформити замовлення
+    </a>
+{% endif %}
 

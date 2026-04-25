@@ -3,17 +3,19 @@ from django.shortcuts import redirect, render
 from django.contrib import auth, messages
 from django.http import HttpResponseRedirect
 from django.urls import reverse
+from django.db.models import Prefetch
 
 from carts.models import Cart
+from orders.models import Order, OrderItem
 from users.forms import ProfileForm, UserLoginForm, UserRegistrationForm
 
 
 def login(request):
-    if request.method == 'POST':
+    if request.method == "POST":
         form = UserLoginForm(data=request.POST)
         if form.is_valid():
-            username = request.POST['username']
-            password = request.POST['password']
+            username = request.POST["username"]
+            password = request.POST["password"]
             user = auth.authenticate(username=username, password=password)
 
             #
@@ -29,26 +31,26 @@ def login(request):
                     Cart.objects.filter(session_key=session_key).update(user=user)
                 #
 
-                #????
-                redirect_page = request.POST.get('next', None)
-                if redirect_page and redirect_page != reverse('user:logout'):
-                    return HttpResponseRedirect(request.POST.get('next'))
-                #????
+                # ????
+                redirect_page = request.POST.get("next", None)
+                if redirect_page and redirect_page != reverse("user:logout"):
+                    return HttpResponseRedirect(request.POST.get("next"))
+                # ????
 
-                return HttpResponseRedirect(reverse('main:index'))
+                return HttpResponseRedirect(reverse("main:index"))
     else:
         form = UserLoginForm()
-        
+
     context = {
-        'title': 'HORECA - Авторизація',
-        'form': form,
+        "title": "HORECA - Авторизація",
+        "form": form,
     }
 
-    return render(request, 'users/login.html', context)
+    return render(request, "users/login.html", context)
 
 
 def registration(request):
-    if request.method == 'POST':
+    if request.method == "POST":
         form = UserRegistrationForm(data=request.POST)
         if form.is_valid():
             form.save()
@@ -64,40 +66,57 @@ def registration(request):
             if session_key:
                 Cart.objects.filter(session_key=session_key).update(user=user)
             #
-            
-            messages.success(request, f"{user.username}, Ви успішно зареєструвались і увійшли в акаунт")
-            return HttpResponseRedirect(reverse('main:index'))
+
+            messages.success(
+                request,
+                f"{user.username}, Ви успішно зареєструвались і увійшли в акаунт",
+            )
+            return HttpResponseRedirect(reverse("main:index"))
     else:
         form = UserRegistrationForm()
 
-    context = {
-        'title': 'HORECA - Реєстрація',
-        'form': form
-    }
+    context = {"title": "HORECA - Реєстрація", "form": form}
 
-    return render(request, 'users/registration.html', context)
+    return render(request, "users/registration.html", context)
+
 
 @login_required
 def profile(request):
 
-    if request.method == 'POST':
-        form = ProfileForm(data=request.POST, instance=request.user, files=request.FILES)
+    if request.method == "POST":
+        form = ProfileForm(
+            data=request.POST, instance=request.user, files=request.FILES
+        )
         if form.is_valid():
             form.save()
             messages.success(request, "Ваш профіль успішно оновлено")
-            return HttpResponseRedirect(reverse('user:profile'))
+            return HttpResponseRedirect(reverse("user:profile"))
     else:
         form = ProfileForm(instance=request.user)
 
+    orders = (
+        Order.objects.filter(user=request.user)
+        .prefetch_related(
+            Prefetch(
+                "orderitem_set",
+                queryset=OrderItem.objects.select_related("product"),
+            )
+        )
+        .order_by("-id")
+    )
+
     context = {
-        'title': 'HORECA - Кабіент користувача',
-        'form': form
+        "title": "HORECA - Кабіент користувача", 
+        "form": form,
+        "orders": orders
     }
 
-    return render(request, 'users/profile.html', context)
+    return render(request, "users/profile.html", context)
+
 
 def users_cart(request):
-    return render(request, 'users/users_cart.html')
+    return render(request, "users/users_cart.html")
+
 
 @login_required
 def logout(request):
@@ -105,4 +124,4 @@ def logout(request):
     messages.success(request, f"{request.user.username}, Ви вийшли із акаунту")
     auth.logout(request)
 
-    return redirect(reverse('main:index'))
+    return redirect(reverse("main:index"))
