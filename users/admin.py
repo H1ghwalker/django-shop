@@ -1,5 +1,27 @@
 from django.contrib import admin
 from users.models import User
 
-# Register your models here.
-admin.site.register(User)
+from carts.admin import CartTabAdmin
+
+# admin.site.register(User)
+
+@admin.register(User)
+class UserAdmin(admin.ModelAdmin):
+
+    list_display = [
+        'username',
+        'first_name',
+        'last_name',
+        'email',
+    ]
+
+    search_fields = [
+        'username',
+        'first_name',
+        'last_name',
+        'email',
+    ]
+
+    inlines = [
+        CartTabAdmin,
+    ]
